@@ -5,8 +5,8 @@ import { useState } from "react";
 export default function Home() {
   const [messages, setMessages] = useState([
     {
-      role: "ai",
-      text: "Hi, I’m Ajo’s AI assistant. Ask me about skills, projects, experience, or contact info.",
+      role: "assistant",
+      text: "Hi, I’m Ajo’s portfolio assistant. Ask me about skills, projects, experience, or contact details.",
     },
   ]);
 
@@ -15,32 +15,38 @@ export default function Home() {
   function sendMessage() {
     if (!input.trim()) return;
 
-    const userMsg = { role: "user", text: input };
+    const userMessage = {
+      role: "user",
+      text: input,
+    };
 
-    const msg = input.toLowerCase();
+    const lower = input.toLowerCase();
 
     let response = "";
 
-    if (msg.includes("skill")) {
+    if (lower.includes("skill")) {
       response =
-        "Skills: IT support, troubleshooting, React, Next.js, networking, Microsoft Office, basic databases, AI concepts.";
-    } else if (msg.includes("project")) {
+        "Ajo has beginner-level experience in IT support, troubleshooting, Microsoft Office, React, Next.js, and web development.";
+    } else if (lower.includes("project")) {
       response =
-        "Projects include: AI Hairdresser Booking System, IT Support Dashboard, and Portfolio Website.";
-    } else if (msg.includes("experience")) {
+        "Projects include a booking website concept, IT dashboard practice project, and a personal portfolio website.";
+    } else if (lower.includes("experience")) {
       response =
-        "Experience: Digital IT Technician at The Manchester College (2022–2025). Hardware, software, and system support.";
-    } else if (msg.includes("contact")) {
+        "Ajo completed college placements and projects involving IT support, troubleshooting, hardware setup, and beginner web development.";
+    } else if (lower.includes("contact")) {
       response =
-        "Email: ajosamuel2006@gmail.com | Phone: +44 7471295402 | Location: Manchester, UK";
+        "You can contact Ajo at ajosamuel2006@gmail.com.";
     } else {
       response =
-        "Ask about skills, projects, experience, or contact details.";
+        "Try asking about skills, projects, experience, or contact details.";
     }
 
-    const aiMsg = { role: "ai", text: response };
+    const aiMessage = {
+      role: "assistant",
+      text: response,
+    };
 
-    setMessages([...messages, userMsg, aiMsg]);
+    setMessages([...messages, userMessage, aiMessage]);
     setInput("");
   }
 
@@ -48,159 +54,257 @@ export default function Home() {
     <main className="min-h-screen bg-black text-white">
 
       {/* HERO */}
-      <section className="px-10 py-16 border-b border-gray-800 space-y-4">
-        <h1 className="text-5xl font-bold">
-          Ajo Samuel Selva Emmanuel
-        </h1>
+      <section className="px-10 py-20 border-b border-gray-800">
+        <div className="max-w-5xl mx-auto">
 
-        <p className="text-gray-400">
-          IT Support • Web Development • AI Systems
-        </p>
+          <h1 className="text-5xl md:text-6xl font-bold mb-4">
+            Ajo Samuel Selva Emmanuel
+          </h1>
 
-        <p className="text-gray-300 max-w-3xl">
-          Recently graduated IT student with strong foundations in troubleshooting,
-          system support, Microsoft Office, web development, and AI-assisted systems.
-        </p>
+          <p className="text-xl text-gray-400 mb-6">
+            IT Graduate • Beginner Web Developer • Tech Enthusiast
+          </p>
+
+          <p className="text-gray-300 max-w-3xl leading-8">
+            Recently graduated IT student with foundational knowledge in IT
+            support, troubleshooting, Microsoft Office tools, and beginner web
+            development. Gained hands-on experience through college projects and
+            placement activities involving hardware setup, software support, and
+            website creation. Passionate about learning new technologies and
+            building practical digital solutions.
+          </p>
+
+          <div className="flex gap-4 mt-8">
+            <a
+              href="#projects"
+              className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:opacity-80 transition"
+            >
+              View Projects
+            </a>
+
+            <a
+              href="#contact"
+              className="border border-gray-600 px-6 py-3 rounded-xl hover:bg-gray-900 transition"
+            >
+              Contact Me
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* SKILLS */}
-      <section className="px-10 py-10 border-b border-gray-800">
-        <h2 className="text-2xl font-bold mb-6">Technical Skills</h2>
+      <section className="px-10 py-16 border-b border-gray-800">
+        <div className="max-w-5xl mx-auto">
 
-        <div className="grid md:grid-cols-3 gap-4 text-gray-300">
+          <h2 className="text-3xl font-bold mb-10">
+            Technical Skills
+          </h2>
 
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">IT Support</h3>
-            <p>Hardware setup, troubleshooting, system support</p>
+          <div className="grid md:grid-cols-3 gap-6">
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">IT Support</h3>
+              <p className="text-gray-400">
+                Hardware setup, troubleshooting, software support, and user assistance.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">Web Development</h3>
+              <p className="text-gray-400">
+                HTML, CSS, JavaScript, React, Next.js, and responsive design basics.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">Databases</h3>
+              <p className="text-gray-400">
+                Basic understanding of databases and storing user information.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">Microsoft Office</h3>
+              <p className="text-gray-400">
+                Word, Excel, PowerPoint, Outlook, and document management.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">Networking</h3>
+              <p className="text-gray-400">
+                Basic connectivity troubleshooting and device setup.
+              </p>
+            </div>
+
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-3">Currently Learning</h3>
+              <p className="text-gray-400">
+                Improving frontend development skills and learning modern web technologies.
+              </p>
+            </div>
+
           </div>
-
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">Web Development</h3>
-            <p>HTML, CSS, JavaScript, React, Next.js</p>
-          </div>
-
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">Databases</h3>
-            <p>Basic MongoDB, CRUD operations understanding</p>
-          </div>
-
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">Microsoft Office</h3>
-            <p>Excel, Word, PowerPoint, Outlook</p>
-          </div>
-
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">Networking</h3>
-            <p>Connectivity troubleshooting, device configuration</p>
-          </div>
-
-          <div className="p-4 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold">AI Concepts</h3>
-            <p>Chatbot logic, automation ideas, AI-assisted booking systems</p>
-          </div>
-
         </div>
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="px-10 py-10 border-b border-gray-800">
-        <h2 className="text-2xl font-bold mb-6">Projects</h2>
+      <section
+        id="projects"
+        className="px-10 py-16 border-b border-gray-800"
+      >
+        <div className="max-w-5xl mx-auto">
 
-        <div className="grid md:grid-cols-3 gap-6">
+          <h2 className="text-3xl font-bold mb-10">
+            Projects
+          </h2>
 
-          <div className="p-6 bg-gray-900 border border-gray-800 rounded-xl space-y-3">
-            <h3 className="font-bold text-xl">AI Hairdresser Booking System</h3>
-            <p className="text-gray-400">
-              AI-powered booking system that suggests appointments and manages scheduling.
-            </p>
+          <div className="grid md:grid-cols-3 gap-6">
 
-            <button
-              onClick={() =>
-                alert("Demo: AI suggests Friday 2PM booking slot available.")
-              }
-              className="bg-white text-black px-4 py-2 rounded-xl"
-            >
-              View Project
-            </button>
+            {/* PROJECT 1 */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <h3 className="font-bold text-xl mb-4">
+                  Hairdresser Booking Website
+                </h3>
+
+                <p className="text-gray-400 mb-6">
+                  Student concept project for a hairdresser booking website with
+                  automated appointment suggestions and chatbot-style interaction.
+                </p>
+              </div>
+
+              <button
+                onClick={() =>
+                  alert(
+                    "Demo project: booking interface with simple assistant interaction."
+                  )
+                }
+                className="bg-white text-black px-4 py-3 rounded-xl font-semibold hover:opacity-80 transition"
+              >
+                View Project
+              </button>
+            </div>
+
+            {/* PROJECT 2 */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-4">
+                IT Support Dashboard
+              </h3>
+
+              <p className="text-gray-400">
+                Beginner IT support dashboard concept created to practice
+                organisation, troubleshooting workflows, and interface design.
+              </p>
+            </div>
+
+            {/* PROJECT 3 */}
+            <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+              <h3 className="font-bold text-xl mb-4">
+                Portfolio Website
+              </h3>
+
+              <p className="text-gray-400">
+                Personal portfolio website built to improve frontend development
+                skills using React, Next.js, and responsive web design concepts.
+              </p>
+            </div>
+
           </div>
-
-          <div className="p-6 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold text-xl">IT Support Dashboard</h3>
-            <p className="text-gray-400 mt-2">
-              System for tracking IT issues, tickets, and support requests.
-            </p>
-          </div>
-
-          <div className="p-6 bg-gray-900 border border-gray-800 rounded-xl">
-            <h3 className="font-bold text-xl">Portfolio Website</h3>
-            <p className="text-gray-400 mt-2">
-              Personal developer portfolio built with Next.js.
-            </p>
-          </div>
-
         </div>
       </section>
 
-      {/* AI CHAT */}
-      <section className="px-10 py-10 border-b border-gray-800">
-        <h2 className="text-2xl font-bold mb-4">AI Assistant</h2>
+      {/* CHAT ASSISTANT */}
+      <section className="px-10 py-16 border-b border-gray-800">
+        <div className="max-w-4xl mx-auto">
 
-        <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 h-[350px] overflow-y-auto space-y-3">
-          {messages.map((m, i) => (
-            <div key={i} className={m.role === "ai" ? "text-left" : "text-right"}>
-              <span
+          <h2 className="text-3xl font-bold mb-8">
+            Portfolio Chat Assistant
+          </h2>
+
+          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 h-[400px] overflow-y-auto space-y-4">
+
+            {messages.map((message, index) => (
+              <div
+                key={index}
                 className={
-                  m.role === "ai"
-                    ? "bg-black px-3 py-2 rounded-xl inline-block text-gray-300"
-                    : "bg-white text-black px-3 py-2 rounded-xl inline-block"
+                  message.role === "assistant"
+                    ? "text-left"
+                    : "text-right"
                 }
               >
-                {m.text}
-              </span>
-            </div>
-          ))}
-        </div>
+                <span
+                  className={
+                    message.role === "assistant"
+                      ? "inline-block bg-black border border-gray-700 text-gray-300 px-4 py-3 rounded-2xl"
+                      : "inline-block bg-white text-black px-4 py-3 rounded-2xl"
+                  }
+                >
+                  {message.text}
+                </span>
+              </div>
+            ))}
 
-        <div className="flex gap-3 mt-4">
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            className="flex-1 px-4 py-3 bg-black border border-gray-700 rounded-xl"
-            placeholder="Ask about skills, projects..."
-          />
+          </div>
 
-          <button
-            onClick={sendMessage}
-            className="bg-white text-black px-6 py-3 rounded-xl"
-          >
-            Send
-          </button>
+          <div className="flex gap-4 mt-6">
+            <input
+              type="text"
+              placeholder="Ask about skills, projects, or experience..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className="flex-1 bg-black border border-gray-700 rounded-xl px-4 py-3 outline-none"
+            />
+
+            <button
+              onClick={sendMessage}
+              className="bg-white text-black px-6 py-3 rounded-xl font-semibold hover:opacity-80 transition"
+            >
+              Send
+            </button>
+          </div>
+
         </div>
       </section>
 
       {/* EXPERIENCE */}
-      <section className="px-10 py-10 border-b border-gray-800">
-        <h2 className="text-2xl font-bold mb-4">Experience</h2>
+      <section className="px-10 py-16 border-b border-gray-800">
+        <div className="max-w-5xl mx-auto">
 
-        <div className="bg-gray-900 border border-gray-800 p-6 rounded-xl">
-          <h3 className="font-bold">
-            The Manchester College (2022–2025)
-          </h3>
+          <h2 className="text-3xl font-bold mb-8">
+            Experience
+          </h2>
 
-          <p className="text-gray-400 mt-2">
-            Digital IT Technician — hardware setup, troubleshooting, system support,
-            Microsoft Office work, and connectivity resolution.
-          </p>
+          <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6">
+            <h3 className="font-bold text-xl mb-3">
+              The Manchester College (2022 – 2025)
+            </h3>
+
+            <p className="text-gray-400 leading-7">
+              Participated in placement activities and college projects involving
+              basic IT support, troubleshooting, Microsoft Office tasks,
+              hardware setup, and beginner web development practice.
+            </p>
+          </div>
+
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="px-10 py-10 space-y-2">
-        <h2 className="text-2xl font-bold">Contact</h2>
+      <section id="contact" className="px-10 py-16">
+        <div className="max-w-5xl mx-auto">
 
-        <p className="text-gray-300">📍 Manchester, UK</p>
-        <p className="text-gray-300">📧 ajosamuel2006@gmail.com</p>
-        <p className="text-gray-300">📞 +44 7471295402</p>
+          <h2 className="text-3xl font-bold mb-8">
+            Contact
+          </h2>
+
+          <div className="space-y-4 text-gray-300 text-lg">
+            <p>📍 Manchester, UK</p>
+            <p>📧 ajosamuel2006@gmail.com</p>
+            <p>📞 +44 7471295402</p>
+          </div>
+
+        </div>
       </section>
 
     </main>
